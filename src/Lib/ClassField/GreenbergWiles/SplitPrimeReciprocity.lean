@@ -175,7 +175,7 @@ lemma exists_mem_of_orbit_reps {κ : Sort*} {x : κ → X}
     (h_stab : ∀ (i : κ) (g : G), g • x i = x i → z g = V.ρ g (m i) - m i) :
     ∃ f : X → V, (f, z) ∈ V.trivializedCocycles X I ∧ ∀ i : κ, f (x i) = m i := by
   -- Write each point as `y = s y • x (i y)` and transport: `f y = s y • m (i y) - z (s y)`.
-  obtain ⟨hz_cont, hz_cocycle⟩ : Continuous z ∧ ∀ g h : G, z (g * h) = z g + V.ρ g (z h) := hz
+  obtain ⟨hz_cont, hz_cocycle⟩ := hz
   have index_unique (i j : κ) (g : G) (hg : g • x j = x i) : i = j := hx.injective (sound ⟨g, hg⟩)
   have exists_rep (y : X) : ∃ i : κ, ∃ g : G, g • x i = y :=
     (hx.surjective ⟦y⟧).imp fun i hi ↦ Quotient.exact hi.symm
@@ -368,8 +368,7 @@ lemma IsLargeLevel.SplitPlaces.apply_inertia_eq_zero (hA : IsPlaceOver A v) {i :
     z.val τ = 0 := by
   -- Move `τ` by conjugation into inertia at `s.valuationSubring i`, where `z` is additive, so that
   -- by tameness its value is a multiple of `z γ = 0`; then conjugate back.
-  obtain ⟨hz_cont, hz_cocycle⟩ :
-      Continuous z.val ∧ ∀ g k : G, z.val (g * k) = z.val g + V.ρ g (z.val k) := z.prop
+  obtain ⟨hz_cont, hz_cocycle⟩ := z.prop
   subst hv
   obtain ⟨g, hg⟩ : ∃ g : G, g • A = s.valuationSubring i := hA.exists_smul G (s.isPlaceOver i)
   have h_triv (σ : G) (hσ : σ ∈ inertiaGroup G (s.valuationSubring i)) (a : V.V) : V.ρ σ a = a :=

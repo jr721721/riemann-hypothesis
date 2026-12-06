@@ -469,8 +469,7 @@ lemma exists_kummer_cocycle [IsAlgClosed Ω] [CharZero Ω] {n : ℕ} [NeZero n]
     cyclotomicCharMod_eq_one_iff.mp (h_cyc g) y hy
   -- The coboundary `c g = g a - a` is a continuous cocycle killed by `n`, as `x` is invariant.
   set c : Z1 (unitsModule Γ).ρ := coboundary (unitsModule Γ) a
-  obtain ⟨hc_cont, hc_cocycle⟩ : Continuous c.val ∧
-      ∀ g h : Γ, c.val (g * h) = c.val g + unitsRep g (c.val h) := c.property
+  obtain ⟨hc_cont, hc_cocycle⟩ := c.property
   have hc (g : Γ) : c.val g = unitsRep g a - a := rfl
   have hc_torsion (g : Γ) : n • c.val g = 0 := by
     rw [hc, smul_sub, ← map_nsmul, ha, x.property g, sub_self]
