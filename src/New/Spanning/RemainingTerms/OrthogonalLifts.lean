@@ -364,8 +364,7 @@ products, and those with the `k e_a` vanish. -/
 lemma toRows₂_gram_framePair_isotropicFramePair (k : S.GFin) :
     ((framePair k)ᴴ * (S.latticeMiddle (𝔸f E)).splitGram * isotropicFramePair k).toRows₂ =
       fromCols (isotropicRows ((S.latticeMiddle (𝔸f E)).frameGram k))ᴴ 0 := by
-  refine Matrix.ext fun a b ↦ ?_
-  rcases b with b | b
+  ext a (b | b) : 1
   · simp [frameGram, splitGram, Matrix.mul_apply, Matrix.one_apply, apply_ite star]
   · have h_form : k.val.valᴴ * (S.latticeMiddle (𝔸f E)).splitGram * k.val.val =
         (S.latticeMiddle (𝔸f E)).splitGram := mem_unitaryGroupOf_iff.1 k.property
@@ -378,8 +377,7 @@ the matrix of frame products of `k⁻¹`. -/
 lemma toRows₁_gram_framePair_isotropicFramePair (k : S.GFin) :
     ((framePair k)ᴴ * (S.latticeMiddle (𝔸f E)).splitGram * isotropicFramePair k).toRows₁ =
       fromCols 0 (isotropicRows ((S.latticeMiddle (𝔸f E)).frameGram k⁻¹.val.val))ᴴ := by
-  refine Matrix.ext fun a b ↦ ?_
-  rcases b with b | b
+  ext a (b | b) : 1
   · cases a using lastCases <;>
       simp [splitGram, Matrix.mul_apply, Matrix.one_apply, apply_ite star]
   · rw [frameGram_inv]
