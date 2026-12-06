@@ -366,7 +366,7 @@ lemma IsJointlyInvariant.sum_chain_mem_nsmul {X : Type*} {m : ℕ} {s : Finset X
       (∀ x ∈ s, P m p (v x)) → ∑ x ∈ s, L x (v x) ∈ A) :
     ∑ x ∈ s, L x ((chain k (Φ x) m φ).val p) ∈
       (∏ j ∈ range m, Nat.card (StdClasses (K j))) • A := by
-  obtain ⟨g, rfl⟩ : ∃ g : ∀ j : ℕ, Gf E (n j), g m = p := ⟨Pi.mulSingle m p, by simp⟩
+  obtain ⟨g, rfl⟩ := Function.surjective_eval (β := fun j ↦ Gf E (n j)) m p
   have h_term (c : ∀ j : Fin m, StdClasses (K j)) :
       ∑ x ∈ s, L x (kernelProduct k (Φ x) φ (classPoints c g) m) ∈ A := by
     let q : ∀ j : ℕ, Gf E (n j) := classPoints c g

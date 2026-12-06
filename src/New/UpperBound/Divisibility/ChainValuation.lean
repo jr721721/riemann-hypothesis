@@ -231,7 +231,7 @@ lemma gaugeLe_chainCombination {Φ : D.Translations → ∀ j : ℕ, (D.homX j).
   -- The value at `h` is a plain sum of products of kernels, each of gauge at most `∏ p ^ r j`. The
   -- gauge is ultrametric, so the whole sum obeys the same bound.
   intro h
-  obtain ⟨g, rfl⟩ : ∃ g : ∀ j : ℕ, Gf D.E (D.X j), g D.m = h := ⟨Pi.mulSingle D.m h, by simp⟩
+  obtain ⟨g, rfl⟩ := Function.surjective_eval (β := fun j ↦ Gf D.E (D.X j)) D.m h
   rw [chainCombination_eq_sum h_inv]
   refine weylGauge_sum_le _ (by positivity) fun c _ ↦
     weylGauge_sum_le _ (by positivity) fun x hx ↦ ?_
