@@ -77,8 +77,7 @@ of the cyclotomic character `cyc`. -/
 lemma IsMainSummandLike.trace_lattice_conjGal (hrow : IsMainSummandLike D t J R)
     (hu : IsLatticeIn R u) (g : AbsGal D) :
     (u (conjGal g)).trace = cyclotomicInv ℓ D.E O g ^ (t - 1) * (u g⁻¹).trace := by
-  have h_dual : (R (conjGal g)).val.trace =
-      cyclotomicInv ℓ D.E (PadicAlgCl ℓ) g ^ (t - 1) * (R g⁻¹).val.trace := hrow.trace_conj g
+  have h_dual := hrow.trace_conj g
   rw [← hu.trace_eq, ← hu.trace_eq] at h_dual
   simpa [Subtype.ext_iff, cyclotomicInv] using h_dual
 

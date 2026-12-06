@@ -615,8 +615,7 @@ theorem IsConjSelfDual.twist_avatar {R : GalRep ℓ D.E m} {k : ℕ} {a : AutCha
       cyclotomicCharIn (PadicAlgCl ℓ) Ω ℓ g ^ (2 * j - k') * (μ g)⁻¹ :=
     eq_mul_inv_of_mul_eq (avatar_conjGal_mul_avatar ha k' j g)
   have h_exp : 2 * j - k' = (k - 1 : ℕ) - (b - 1 : ℕ) := eq_sub_of_add_eq' hb
-  have h_trace : (R (conjGal g)).val.trace =
-      cyclotomicInv ℓ D.E (PadicAlgCl ℓ) g ^ (k - 1) * (R g⁻¹).val.trace := hR.trace_conj g
+  have h_trace := hR.trace_conj g
   simp [h_exp, h_trace, hμ_conj, zpow_sub₀, field, Units.smul_def, cyclotomicInv]
 
 /-- Let the descent pair `O` with some polynomials `d` form a lift setting for `ϑ`, so that the
