@@ -250,8 +250,7 @@ in `Ô E`. -/
 lemma exists_gradedLatticeBasis_mulVec_eq (y : ι → 𝔸f E) :
     ∃ c : ι → 𝔸f E, gradedLatticeBasis Y.indexEquiv a π u *ᵥ c = y ∧
       (y ∈ V.lattice 1 ↔ ∀ i : ι, c i ∈ Ô E) := by
-  obtain ⟨k, hk, h_frame⟩ : ∃ k ∈ intGL ι (Ô E),
-      V.xFin.val = gradedLatticeBasis Y.indexEquiv a π u * k.val := hL
+  obtain ⟨k, hk, h_frame⟩ := hL
   obtain ⟨hk_int, hk_inv⟩ : IsIntMatrix (Ô E) k.val ∧ IsIntMatrix (Ô E) k⁻¹.val := mem_intGL.1 hk
   refine ⟨k.val *ᵥ V.xFin⁻¹.val *ᵥ y, ?_, ?_⟩
   · rw [mulVec_mulVec, ← h_frame, mulVec_mulVec, Units.mul_inv, one_mulVec]

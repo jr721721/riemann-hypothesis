@@ -160,8 +160,7 @@ the rows of the point at `X' ⊕ Unit` are integral. -/
 lemma _root_.New.Grading.isIntMatrix_gradeZeroRows {a π : (𝔸f E)ˣ} {u : unitary (𝔸f E)}
     (hL : Y'.SpansLattice a π u) (h_even : ¬Odd m') : IsIntMatrix (Ô E) Y'.gradeZeroRows := by
   let : Fintype X' := fintypeGradeZero Y'
-  obtain ⟨k, hk, h_point⟩ : ∃ k ∈ intGL ι' (Ô E),
-      V'.xFin.val = gradedLatticeBasis Y'.indexEquiv a π u * k.val := hL
+  obtain ⟨k, hk, h_point⟩ := hL
   intro l j
   have h_row : Y'.gradeZeroRows l j = k.val (Y'.indexEquiv (Sum.inl l)) j := by
     -- The row of the graded basis at an index of `X' ⊕ Unit` is that of the identity matrix.
