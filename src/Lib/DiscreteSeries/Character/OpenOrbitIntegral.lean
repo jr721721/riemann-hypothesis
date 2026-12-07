@@ -7,6 +7,7 @@ import Mathlib.LinearAlgebra.Matrix.FiniteDimensional
 import Mathlib.Topology.Algebra.Group.Matrix
 import TauCeti.Topology.Algebra.Group.Units
 import TauCeti.Topology.Instances.Matrix
+import TauCeti.MeasureTheory.Integral.ContinuousMap
 public import Lib.DiscreteSeries.Character.WeylCharacterFormula
 public import Lib.DiscreteSeries.FlenstedJensen.FlagDensities
 public import Lib.General.Analysis.GaussianIntegral
@@ -399,7 +400,7 @@ lemma sign_mul_orbital_eq_integral_weightMinors_div (hg : l.HasGap h) (x : n →
     _ = ∫ k, ∫ g : USign ε, w k * F g ∂volume ∂haarK ε :=
         integral_integral_skew_product (T := fun (k : maxCompactU ε) (g : USign ε) ↦ g * k)
           (f := fun z ↦ w z.1 * F z.2) (fun k ↦ map_mul_right_eq_self _ k.val)
-          ((integrable_of_compactSpace (f := w) (by
+          ((Continuous.integrable_of_compactSpace (f := w) (by
             fun_prop (disch := simp only [GeneralLinearGroup.det_ne_zero, ne_eq,
               not_false_eq_true, implies_true]))).mul_prod h_int)
     -- `w` has integral one
@@ -513,7 +514,7 @@ lemma kTypeNormSq_mul_kTypeChar_eq_integral (hg : l.HasGap h) (x : n → Circle)
   -- `∫ flenstedJensenIntegrand l x (y, k) dk / N`, then shear `(y, k) = (v * u, u⁻¹)` and evaluate
   -- the inner integral by Schur orthogonality.
   have h_int : Integrable (flenstedJensenIntegrand l x) ((haarK 1).prod (haarK 1)) :=
-    integrable_of_compactSpace <| by
+    Continuous.integrable_of_compactSpace <| by
       unfold flenstedJensenIntegrand
       fun_prop (disch := simp (disch := simp [*, GeneralLinearGroup.det_ne_zero])
         [maxCompactU.coe_inv, GeneralLinearGroup.det_ne_zero, IsHermitianInvolution.det_ne_zero])

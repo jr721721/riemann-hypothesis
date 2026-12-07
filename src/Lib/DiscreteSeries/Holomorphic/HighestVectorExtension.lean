@@ -12,6 +12,7 @@ import Mathlib.Topology.Separation.CompletelyRegular
 import TauCeti.LinearAlgebra.Matrix.Triangular
 import TauCeti.Topology.Algebra.Group.Units
 import TauCeti.Topology.Instances.Matrix
+import TauCeti.MeasureTheory.Integral.ContinuousMap
 public import Lib.DiscreteSeries.Rigidity.RepresentationsAndCasimirs
 import Lib.DiscreteSeries.FlenstedJensen.RightDerivatives
 import Lib.DiscreteSeries.Holomorphic.MaximalCompactMinors
@@ -1177,7 +1178,7 @@ theorem integral_mul_conj_weightMinors {F : (Unit → USign ε) → ℂ} (ho : o
   refine (integral_eq_of_probability_mean (T := fun θ k ↦ T θ * k)
     ((hT_cont.comp continuous_fst).mul continuous_snd).measurable
     (fun θ ↦ measurePreserving_mul_left _ (T θ))
-    (integrable_of_compactSpace h_int_cont)
+    h_int_cont.integrable_of_compactSpace
     (hF.integral_circle_mul_conj_weightMinors ho hw)).trans ?_
   rw [integral_mul_const]
   congr 1

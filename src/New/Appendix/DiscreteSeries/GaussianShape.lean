@@ -9,6 +9,7 @@ import Lib.DiscreteSeries.FlenstedJensen.SquareIntegrability
 import Lib.DiscreteSeries.Holomorphic.HighestVectorExtension
 import Lib.DiscreteSeries.Holomorphic.MaximalCompactMinors
 import New.Appendix.DiscreteSeries.MinorExpansion
+import TauCeti.MeasureTheory.Integral.ContinuousMap
 
 /-!
 # The Gaussian shape of the coefficient
@@ -69,7 +70,7 @@ lemma one_le_pow_mul_kTypeNormSq :
       ENNReal.ofReal ((2000 * (card n + L + 1) ^ 6 * 1 ^ 2) ^ (2 * card n ^ 2)) *
         ENNReal.ofReal (∫ k : maxCompactU ε, 4 * ‖l.dsCoeff k‖ ^ 2 ∂haarK ε) :=
     measure_ball_le_integral_dsCoeff (hg := hl) hL (haarK ε) (maxCompactU ε).subtype
-      integrable_of_compactSpace 1 le_rfl
+      (Continuous.integrable_of_compactSpace (by fun_prop (disch := simp))) 1 le_rfl
   rw [← ENNReal.one_le_ofReal, ENNReal.ofReal_mul (by positivity)]
   simpa [h_univ, dsCoeff_of_mem_maxCompactU, integral_const_mul] using h_ball
 
@@ -299,7 +300,8 @@ lemma exists_weightMinors_neg_paramAddRho_eq_cexp (hl : l.HasGap h) (g : USign �
 `maxCompactU ε`. -/
 private lemma integrable_norm_weightMinors_sq (μ : n → ℤ) :
     Integrable (fun k : maxCompactU ε ↦ ‖weightMinors μ k‖ ^ 2) (haarK ε) :=
-  integrable_of_compactSpace (by fun_prop (disch := simp [GeneralLinearGroup.det_ne_zero]))
+  Continuous.integrable_of_compactSpace
+    (by fun_prop (disch := simp [GeneralLinearGroup.det_ne_zero]))
 
 /-- Let `y` be invertible. Flensted-Jensen's integral `l.flenstedJensen g y` at the identity matrix
 `g = 1` is the mean over `k ∈ K = maxCompactU ε` of `|weightMinors μ k| ^ 2 / weightMinors
@@ -319,7 +321,7 @@ lemma flenstedJensen_div_exp_sub {y : Matrix n n ℂ} {θ : ℂ} {r : maxCompact
       weightMinors (-paramAddRho l) ((k : Matrix n n ℂ)ᴴ * y * k)
   have h_def : l.flenstedJensen 1 y =
       (∫ k : maxCompactU ε, F k ∂haarK ε) / l.lowestKType.kTypeNormSq := rfl
-  have hF : Integrable F (haarK ε) := integrable_of_compactSpace <| by
+  have hF : Integrable F (haarK ε) := Continuous.integrable_of_compactSpace <| by
     fun_prop (disch := simp [h_denom, hy, GeneralLinearGroup.det_ne_zero])
   have h_point (k : maxCompactU ε) :
       (‖weightMinors l.lowestKType k‖ ^ 2 * Real.exp (-q) : ℝ) * (cexp (r k) - 1) =

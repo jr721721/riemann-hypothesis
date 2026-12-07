@@ -6,6 +6,7 @@ import Mathlib.RingTheory.PicardGroup
 import Mathlib.Topology.Algebra.Group.Matrix
 import TauCeti.Topology.Algebra.Group.Units
 import TauCeti.Topology.Instances.Matrix
+import TauCeti.MeasureTheory.Integral.ContinuousMap
 public import Lib.Adelic.Unitary.Defs
 public import Lib.DiscreteSeries.FlenstedJensen.Defs
 public import Lib.GLn.SchurModule.SchurMatrix
@@ -269,9 +270,11 @@ lemma exists_intertwining_mean {𝕜 G : Type*} [RCLike 𝕜] [Group G] [Topolog
   let B : Matrix Φ n 𝕜 := ∫ g, S g * M * R g⁻¹ ∂ν
   -- Linear maps commute with the integral of a continuous function on a compact group.
   have h_lin (L : Matrix Φ n 𝕜 →ₗ[𝕜] Matrix Φ n 𝕜) : ∫ g, L (S g * M * R g⁻¹) ∂ν = L B :=
-    L.toContinuousLinearMap.integral_comp_comm DiscreteSeries.integrable_of_compactSpace
+    L.toContinuousLinearMap.integral_comp_comm
+      (Continuous.integrable_of_compactSpace (by fun_prop (disch := simp)))
   refine ⟨B, fun y ↦ ?_,
-    fun L ↦ L.toContinuousLinearMap.integral_comp_comm DiscreteSeries.integrable_of_compactSpace⟩
+    fun L ↦ L.toContinuousLinearMap.integral_comp_comm
+      (Continuous.integrable_of_compactSpace (by fun_prop (disch := simp)))⟩
   -- Substitute `y * g` for `g`: then `S y` comes out on the left and `R y⁻¹ * R y` cancels.
   calc
     B * R y = ∫ g, S g * M * R g⁻¹ * R y ∂ν := (h_lin (mulRightLinearMap _ 𝕜 (R y))).symm

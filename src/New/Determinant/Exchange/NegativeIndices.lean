@@ -8,6 +8,7 @@ import TauCeti.RepresentationTheory.Compact.InvariantFunctional
 import TauCeti.Topology.Algebra.Group.Units
 import TauCeti.Topology.Instances.Matrix
 import TauCeti.LinearAlgebra.Matrix.OneSubVecMulVec
+import TauCeti.MeasureTheory.Integral.ContinuousMap
 public import Lib.Weil.Periods.DescentVanishing
 import Lib.Adelic.Witt.WittTheorem
 import Lib.Cohomology.Etale.Basic
@@ -386,7 +387,7 @@ lemma New.Exchange.integral_theta_pairWeil_stabilizer_eq_zero {s : n → ℤˣ} 
     simp only [A, ContinuousLinearMap.comp_apply]
     fun_prop
   have h_apply (f : 𝒮 (Z.hom Y)) : strongIntegral κ A f = ∫ c : C, A c f ∂κ :=
-    strongIntegral_apply κ A (fun f' ↦ integrable_of_compactSpace (hA f')) f
+    strongIntegral_apply κ A (fun f' ↦ (hA f').integrable_of_compactSpace) f
   -- the functional `v ↦ mean (v ⊗ f)` on Fock space is zero
   have h_fock_zero (f : 𝒮 (Z.hom Y)) : strongIntegral κ A ∘L (Z.hom Y).integrated.flip f = 0 := by
     refine h_no_invariant_functional _ fun c _ hcx v ↦ ?_

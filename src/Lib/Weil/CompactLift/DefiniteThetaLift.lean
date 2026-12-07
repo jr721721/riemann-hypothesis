@@ -2,6 +2,7 @@ module
 
 import TauCeti.Topology.Algebra.Group.Units
 import TauCeti.Topology.Instances.Matrix
+import TauCeti.MeasureTheory.Integral.ContinuousMap
 public import Lib.Weil.CompactLift.ThetaKernelDefs
 public import Lib.Weil.Lift
 import Lib.Adelic.AutomorphicForms.AutomorphicAsAlgebraic
@@ -420,7 +421,7 @@ private lemma exists_realConv_smul_ofAlgForm_eq_algFormCoeff [DecidableEq n]
     .mk ((α u * r) • gramForm (highestVector κ l) ∘ₗ conjWeylRep κ e (s := 1) u⁻¹)
       (LinearMap.continuous_of_finiteDimensional _)
   have T_int (v : WeylIndex n κ → ℂ) : Integrable fun u : GInf E (1 : n → ℤˣ) ↦ T u v := by
-    refine DiscreteSeries.integrable_of_compactSpace (f := fun u ↦ T u v) ?_
+    refine Continuous.integrable_of_compactSpace (f := fun u ↦ T u v) ?_
     change Continuous fun u : GInf E (1 : n → ℤˣ) ↦
       (α u * r) * gramForm (highestVector κ l) (conjWeylRep κ e (s := 1) u⁻¹ v)
     exact (hα.mul continuous_const).mul

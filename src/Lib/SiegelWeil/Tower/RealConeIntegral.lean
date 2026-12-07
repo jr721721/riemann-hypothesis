@@ -5,6 +5,7 @@ import Mathlib.Algebra.Order.Star.Int
 import Mathlib.Topology.Algebra.Group.Matrix
 import TauCeti.Topology.Algebra.Group.Units
 import TauCeti.Topology.Instances.Matrix
+import TauCeti.MeasureTheory.Integral.ContinuousMap
 public import Lib.SiegelWeil.SingularForms.UnimodularCoefficients
 public import Lib.Weil.MixedModel.Slices
 import Lib.SiegelWeil.Tower.PrincipalIdeles
@@ -223,7 +224,7 @@ lemma exists_integrable_fockMoment_coneIntegrand_le {z : ℝ} (hz : 0 < z)
   let L (a : (InfinitePlace E → ℂ)ˣ) : ℝ := c * ∏ w, (1 + log ‖a.val w‖ ^ 2)⁻¹
   have hL : Integrable L haar := integrable_prod_inv_one_add_log_sq.const_mul c
   refine ⟨fun p ↦ (C.toReal * K p.1) * L p.2,
-    .mul_prod ((DiscreteSeries.integrable_of_compactSpace hK_cont).const_mul C.toReal) hL,
+    .mul_prod (hK_cont.integrable_of_compactSpace.const_mul C.toReal) hL,
     fun ⟨k, a⟩ ↦ ?_⟩
   have h_enorm : ‖(∏ w, ‖a.val w‖ ^ 2) ^ z‖ₑ ≤ (1 + ‖a.val‖ₑ) ^ M * ‖L a‖ₑ := by
     have h_abs : |(∏ w, ‖a.val w‖ ^ 2) ^ z| ≤ (1 + ‖a.val‖) ^ M * |L a| := by

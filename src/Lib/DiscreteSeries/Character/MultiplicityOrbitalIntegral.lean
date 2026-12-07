@@ -13,6 +13,7 @@ import Mathlib.Topology.Metrizable.ContinuousMap
 import Mathlib.Topology.Sheaves.Presheaf
 import TauCeti.Topology.Algebra.Group.Units
 import TauCeti.Topology.Instances.Matrix
+import TauCeti.MeasureTheory.Integral.ContinuousMap
 public import Lib.DiscreteSeries.Character.WeylCharacterFormula
 public import Lib.DiscreteSeries.FlenstedJensen.SquareIntegrability
 public import Lib.Shimura.ComplexTheta.AppellHumbertData
@@ -91,7 +92,8 @@ lemma integral_mul_conj_kTypeChar {f : maxCompactU ε → ℂ} (hf : Continuous 
       ∫ y, ∫ k, F y k ∂haarK ε ∂haarK ε :=
     (integral_skew_product (f := F.uncurry)
       (fun y ↦ ((measurePreserving_mul_left _ y⁻¹).mul_right _ y).map_eq)
-      (integrable_of_compactSpace (by fun_prop (disch := simp [GeneralLinearGroup.det_ne_zero])))).2
+      (Continuous.integrable_of_compactSpace
+        (by fun_prop (disch := simp [GeneralLinearGroup.det_ne_zero])))).2
   have h_integrand (k : maxCompactU ε) : f k * conj (ν.kTypeChar k) =
       (∫ y : maxCompactU ε, F y (y⁻¹ * k * y) ∂haarK ε) / ν.kTypeNormSq := by
     simp [F, kTypeChar, ← integral_conj, mul_div, mul_assoc, integral_const_mul]
@@ -224,7 +226,7 @@ private lemma exists_mean_coefficient_clm (hg : l.HasLargeGap A)
   let T : (USign ε →₂[volume] ℂ) →L[ℂ] ℂ := innerSL ℂ (hg.toL2 l.dsGenerator) ∘L rightRegularL2 x
   refine ⟨strongIntegral (haarK ε) fun k ↦ conj (weightMinors ν k) • T ∘L rightRegularL2 k,
     fun w ↦ strongIntegral_apply _ _ (fun _ ↦ by
-      simpa using integrable_of_compactSpace
+      simpa using Continuous.integrable_of_compactSpace
         (by fun_prop (disch := simp [GeneralLinearGroup.det_ne_zero]))) w⟩
 
 /-- Analytic-vector extension: if a continuous linear functional `φ` on `L²(G)` agrees with

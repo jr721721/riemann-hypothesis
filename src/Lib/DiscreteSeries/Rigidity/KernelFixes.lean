@@ -5,6 +5,7 @@ import Mathlib.RingTheory.Coalgebra.CoassocSimps
 import Mathlib.Topology.Separation.CompletelyRegular
 import TauCeti.Topology.Algebra.Group.Units
 import TauCeti.Topology.Instances.Matrix
+import TauCeti.MeasureTheory.Integral.ContinuousMap
 public import Lib.DiscreteSeries.FlenstedJensen.SquareIntegrability
 public import Lib.General.Measure.IdempotentKernel
 import Lib.DiscreteSeries.FlenstedJensen.PsiKTypes
@@ -337,7 +338,8 @@ private lemma integral_dsCoeff_mul_form_eq_zero {ν : n → ℤ} (hv : l.IsKHigh
   obtain ⟨on_vec, on_psi⟩ :=
     integral_conv (fun k : maxCompactU ε ↦ (y * k.val)⁻¹) (ν := haarK ε)
       (k := fun k : maxCompactU ε ↦ conj (weightMinors ν k))
-      (integrable_of_compactSpace (by fun_prop (disch := simp [GeneralLinearGroup.det_ne_zero])))
+      (Continuous.integrable_of_compactSpace
+        (by fun_prop (disch := simp [GeneralLinearGroup.det_ne_zero])))
       (hg.integrable l.dsGenerator) h_bdd
   have h_exchange :
       ∫ g : USign ε, l.dsCoeff g *
@@ -441,7 +443,7 @@ private lemma integral_dsKernelPolarIntegrand_left (hv : l.IsKHighest ρ l.lowes
       mul_assoc, div_eq_inv_mul]
     ring
   rw [← integral_mul_left_eq_self _ (κ * u, u), integral_prod_symm _
-    (integrable_of_compactSpace (by
+    (Continuous.integrable_of_compactSpace (by
       fun_prop (disch := simp [GeneralLinearGroup.det_ne_zero]) [dsKernelPolarIntegrand]))]
   simp only [h_subst, integral_const_mul, h_left, mul_left_comm _ (ofReal Λ.kTypeNormSq), h_right]
   simp [c, field]
@@ -477,7 +479,7 @@ private lemma re_biaverage_dsKernel_pos (hv : l.IsKHighest ρ l.lowestKType v)
     simp only [Ψ, dsKernelPolarIntegrand, dsKernel, h_coeff, map_smul, smul_eq_mul, Λ]
     simp only [integral_mul_const, integral_const_mul, integral_div, mul_assoc]
   have Ψ_int : Integrable Ψ.uncurry (μ.prod (haarK ε)) :=
-    integrable_of_compactSpace (by
+    Continuous.integrable_of_compactSpace (by
       fun_prop (disch := simp [conj_pos, GeneralLinearGroup.det_ne_zero, weightMinors_pos,
         ne_of_gt]) [dsKernelPolarIntegrand])
   have h_inner (u : maxCompactU ε) :
