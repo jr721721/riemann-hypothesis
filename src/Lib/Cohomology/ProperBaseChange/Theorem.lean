@@ -1129,16 +1129,17 @@ lemma isProperOver_projLinePow (ι : Type) :
     rw [iSup_le_iff]
     refine funext_iff.trans (forall_congr' fun i ↦ ULift.up_inj.trans ?_)
     rw [← (x i).down.out_eq, ← (y i).down.out_eq]
-    simp [Quotient.eq, projLineSetoid, unimodularRow, sub_eq_zero]
+    simp [Quotient.eq, unimodularRow, sub_eq_zero, -Quotient.out_eq]
   · -- Valuative criterion: each point of the line over `K` is `(1 + u v : v)` with `u, v` in `O`,
     -- since one of its two homogeneous coordinates is a multiple of the other by an element of `O`.
-    have h_point (a : K × K) : ∃ u v : O, (⟦(u, v)⟧ : Quotient (projLineSetoid K)) = ⟦a⟧ := by
+    have h_point (a : K × K) :
+        ∃ u v : O, (⟦(u, v)⟧ : Quotient (TauCeti.projLineSetoid K)) = ⟦a⟧ := by
       rcases le_total (O.valuation a.2) (O.valuation (1 + a.1 * a.2)) with h_le | h_le
       · obtain ⟨c, hc⟩ : ∃ c : O, (c : K) * (1 + a.1 * a.2) = a.2 :=
           (O.valuation_le_iff _ _).mp h_le
-        exact ⟨0, c, by simp [Quotient.eq, projLineSetoid, hc]⟩
+        exact ⟨0, c, by simp [Quotient.eq, TauCeti.projLineSetoid_r, hc]⟩
       · obtain ⟨c, hc⟩ : ∃ c : O, (c : K) * a.2 = 1 + a.1 * a.2 := (O.valuation_le_iff _ _).mp h_le
-        exact ⟨c - 1, 1, by simp [Quotient.eq, projLineSetoid, hc]⟩
+        exact ⟨c - 1, 1, by simp [Quotient.eq, TauCeti.projLineSetoid_r, hc]⟩
     choose u v huv using fun i : ι ↦ h_point (x i).down.out
     refine ⟨ofHom (FreeCommRing.lift (Sum.elim u v)), funext fun i ↦ congrArg ULift.up ?_⟩
     simpa using huv i

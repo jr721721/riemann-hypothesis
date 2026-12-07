@@ -46,7 +46,7 @@ Notions from other files:
   `New.Variety.IsLerayHirschBasis` says that it is bijective.
 * `New.Variety.H`: The group Ext^n(N,F) in the category of functors from C to abelian groups.
 * `New.Variety.projLine`: The projective line as a functor on rings: B goes to the set of points
-  (1 + uv : v) with u, v in B, that is, pairs (u, v) modulo `New.Variety.projLineSetoid`.
+  (1 + uv : v) with u, v in B, that is, pairs (u, v) modulo `TauCeti.projLineSetoid`.
 * `New.Variety.freeAb`: The functor sending a set-valued functor Y to ℤ[Y], whose value at A is the
   free abelian group on Y(A).
 
