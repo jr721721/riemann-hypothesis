@@ -54,6 +54,8 @@ and `Lib.DiscreteSeries.Bruhat.ComplexPlace` for sources.
 
 noncomputable section
 
+open TauCeti (SplitIndex)
+
 /-!
 ## The embedding of U(X₀) in U(Y₀) and its image H
 

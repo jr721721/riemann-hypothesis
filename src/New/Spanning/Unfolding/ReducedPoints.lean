@@ -42,6 +42,8 @@ Here and below `M = S.M` is the level of the filling data `S`.
 
 @[expose] public section
 
+open TauCeti (SplitIndex)
+
 namespace New.Filling
 
 /-!

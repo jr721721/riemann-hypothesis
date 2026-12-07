@@ -66,6 +66,8 @@ Witt's extension theorem for unimodular hermitian lattices and for the Iwasawa d
 
 noncomputable section
 
+open TauCeti (SplitIndex)
+
 /-- A submatrix of a product can be computed by restricting the summation index to an injective
 selection when every summand off its range vanishes. -/
 lemma Matrix.submatrix_mul_of_eq_zero_outside {R m n k a b c : Type*}

@@ -53,6 +53,8 @@ number theory (1994) Â§7.1; for the set-up, W. T. Gan, B. Gross, D. Prasad, AstÃ
 
 noncomputable section
 
+open TauCeti (SplitIndex)
+
 /-!
 ## Floor groups and Weyl elements over a ring with involution
 

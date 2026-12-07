@@ -40,7 +40,7 @@ group `Q_l` consists of the elements unitriangular on the first `l` frame vector
 * `New.Floors.Place.plancherel_inequality`: Plancherel's inequality on `A ^ ι`.
 
 Notions from other files:
-* `New.SplitIndex`: The index set made of ϱ indices, a middle set μ, and ϱ further indices, as a
+* `TauCeti.SplitIndex`: The index set made of ϱ indices, a middle set μ, and ϱ further indices, as a
   disjoint union.
 * `New.Shape.Form.splitGram`: The Gram matrix of ϱ hyperbolic planes and a middle space with Gram
   matrix T: identity blocks pair the first and last ϱ indices, T is the middle block, all else is
@@ -58,6 +58,8 @@ Known; see `Lib.DiscreteSeries.Bruhat.ComplexPlace` for sources.
 @[expose] public section
 
 noncomputable section
+
+open TauCeti (SplitIndex)
 
 namespace New.Floors
 

@@ -63,6 +63,8 @@ See `New.Spanning.MainTerm.EnergyEstimate` for related work.
 
 noncomputable section
 
+open TauCeti (SplitIndex)
+
 namespace New.Floors
 
 open Matrix MeasureTheory Measure ENNReal Sum Fintype PlaceData FloorGroups Pointwise Place

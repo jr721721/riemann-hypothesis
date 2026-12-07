@@ -4,6 +4,7 @@ public import Aesop.BuiltinRules
 public import Mathlib.Data.Matrix.ColumnRowPartitioned
 public import Lib.General.Groups.CongruenceSubgroups
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Block.Triangular
+public import TauCeti.LinearAlgebra.Matrix.IndefiniteUnitaryGroup.Bessel.Basic
 public import TauCeti.LinearAlgebra.Matrix.Kronecker.Pi
 
 /-!
@@ -11,9 +12,9 @@ public import TauCeti.LinearAlgebra.Matrix.Kronecker.Pi
 
 This file treats matrix groups over a commutative ring `R`, with an involution where unitary groups
 are concerned. The space has the basis `e₁, …, e_ϱ`, then a middle block, then `e*₁, …, e*_ϱ`; the
-index type is `New.SplitIndex ϱ μ`. The form `New.Shape.Form.splitGram T` consists of `ϱ` hyperbolic
-planes and the middle Gram matrix `T`. In `New.Shape.BesselIndex` the middle block is `κ` and one
-more vector `z`.
+index type is `TauCeti.SplitIndex ϱ μ`. The form `New.Shape.Form.splitGram T` consists of `ϱ`
+hyperbolic planes and the middle Gram matrix `T`. In `New.Shape.BesselIndex` the middle block is `κ`
+and one more vector `z`.
 
 The file also defines the character `New.wave` of `ℂ`.
 
@@ -40,6 +41,8 @@ Known; see `Lib.DiscreteSeries.Bruhat.FloorGroups` for sources.
 @[expose] public section
 
 noncomputable section
+
+open TauCeti (SplitIndex)
 
 namespace New
 
@@ -105,9 +108,6 @@ def blockNumber {R T : Type} : ∀ j : ℕ, BlockIndex R T j → Fin (j + 1)
 end
 
 /-! ### The basis, its levels, the form and the frame -/
-
-/-- The index set made of ϱ indices, a middle set μ, and ϱ further indices, as a disjoint union. -/
-abbrev SplitIndex (ϱ : ℕ) (μ : Type) : Type := Fin ϱ ⊕ μ ⊕ Fin ϱ
 
 namespace Shape
 
