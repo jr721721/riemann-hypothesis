@@ -732,6 +732,12 @@ lemma rank_comap_coboundary_eq {ι : Type} [Fintype ι] [DecidableEq ι] (ε : B
     rank_map_eq h_inj_incl]
   rfl
 
+/-- The map `Φ y = (φ y - y, u y mod P)` of the fundamental exact sequence on vectors over `Bmax`,
+with `φ` the Frobenius acting entrywise. -/
+def frobSubProd {ι : Type} (P : Submodule ℤ_[p] (ι → BdR)) (u : (ι → Bmax) →ₗ[ℤ_[p]] ι → BdR) :
+    (ι → Bmax) →ₗ[ℤ_[p]] (ι → Bmax) × ((ι → BdR) ⧸ P) :=
+  (actionRep ℤ_[p] (ι → Bmax) (.id FrobGal) ⟨.ofAdd 1, 1⟩ - 1).prod (P.mkQ ∘ₗ u)
+
 /-- The side of the fundamental exact sequence in the rank count of
 `New.Period.crysCocycles.finrank_eq`. Let `k : ι → ℤ` and let `N` be a ℤ_p-linear automorphism of
 `ι → BdR` that carries the vectors with entries in `BdRPlus` exactly onto the `b` with each `b i` in
@@ -752,8 +758,7 @@ lemma rank_comap_frob_sub_prod_eq {ι : Type} {k : ι → ℤ}
     let w : (ι → localFieldOf Γ) →ₗ[ℤ_[p]] ι → BdR :=
       ((toAlgHom ℤ_[p] (PadicAlgCl p) BdR).comp
         ((localFieldOf Γ).val.restrictScalars ℤ_[p])).toLinearMap.compLeft ι
-    let Φ : (ι → Bmax) →ₗ[ℤ_[p]] (ι → Bmax) × ((ι → BdR) ⧸ P) :=
-      (actionRep ℤ_[p] (ι → Bmax) (.id FrobGal) ⟨.ofAdd 1, 1⟩ - 1).prod (P.mkQ ∘ₗ u)
+    let Φ := frobSubProd P u
     Module.rank ℤ_[p] ((Z.prod (P.mkQ ∘ₗ w).range).comap Φ) =
       Module.rank ℤ_[p] Z + Module.rank ℤ_[p] ({i // k i < 0} → localFieldOf Γ) +
         Module.rank ℤ_[p] (ι → ℚ_[p]) := by
@@ -762,12 +767,12 @@ lemma rank_comap_frob_sub_prod_eq {ι : Type} {k : ι → ℤ}
   have hΦ_range : Φ.range = ⊤ := by
     refine range_eq_top.2 ?_
     rintro ⟨c, ⟨b⟩⟩
-    simpa [Φ, P, u, Classical.skolem, forall_and, range_comp, ↓Quotient.quot_mk_eq_mk,
+    simpa [Φ, frobSubProd, P, u, Classical.skolem, forall_and, range_comp, ↓Quotient.quot_mk_eq_mk,
       Submodule.Quotient.eq,
       N.symm_apply_eq, funext_iff] using! fun i ↦ fundamental_sequence_surjective (c i) (N.symm b i)
   have hΦ_ker : Φ.ker = ((toAlgHom ℤ_[p] ℚ_[p] Bmax).toLinearMap.compLeft ι).range := by
     ext y
-    simp [Φ, P, u, range_comp, range_compLeft, ← forall_and, sub_eq_zero, funext_iff]
+    simp [Φ, frobSubProd, P, u, range_comp, range_compLeft, ← forall_and, sub_eq_zero, funext_iff]
     refine forall_congr' fun i ↦ ⟨fun ⟨h_phi, x, hx⟩ ↦ ?_, fun ⟨c, hc⟩ ↦ ?_⟩
     · exact exists_padic_eq_of_frobEnd_fixed h_phi hx.symm
     · exact ⟨by simp [← hc], c, by simp [← hc, ← IsScalarTower.algebraMap_apply]⟩
@@ -904,8 +909,7 @@ lemma rank_comap_coboundary_eq_rank_comap_frob_sub_prod {ι : Type} [Fintype ι]
     let w : (ι → localFieldOf Γ) →ₗ[ℤ_[p]] ι → BdR :=
       ((toAlgHom ℤ_[p] (PadicAlgCl p) BdR).comp
         ((localFieldOf Γ).val.restrictScalars ℤ_[p])).toLinearMap.compLeft ι
-    let Φ : (ι → Bmax) →ₗ[ℤ_[p]] (ι → Bmax) × ((ι → BdR) ⧸ P) :=
-      (actionRep ℤ_[p] (ι → Bmax) (.id FrobGal) ⟨.ofAdd 1, 1⟩ - 1).prod (P.mkQ ∘ₗ u)
+    let Φ := frobSubProd P u
     Module.rank ℤ_[p] (incl.range.comap D) =
       Module.rank ℤ_[p] ((D.ker.prod (P.mkQ ∘ₗ w).range).comap Φ) := by
   intro D incl P u w Φ
@@ -997,8 +1001,7 @@ lemma crysCocycles.finrank_eq (h : IsPotentiallyCrystalline ρ) {J : Multiset �
   let w : (ι → localFieldOf Γ) →ₗ[ℤ_[p]] ι → BdR :=
     ((toAlgHom _ _ BdR).comp ((localFieldOf Γ).val.restrictScalars ℤ_[p])).toLinearMap.compLeft ι
   let incl := coordIncl Γ ε
-  let Φ : (ι → Bmax) →ₗ[ℤ_[p]] (ι → Bmax) × ((ι → BdR) ⧸ P) :=
-    (actionRep ℤ_[p] (ι → Bmax) (.id FrobGal) ⟨.ofAdd 1, 1⟩ - 1).prod (P.mkQ ∘ₗ u)
+  let Φ := frobSubProd P u
   let A : Submodule ℤ_[p] (ι → Bmax) := incl.range.comap D
   let B : Submodule ℤ_[p] (ι → Bmax) := (D.ker.prod (P.mkQ ∘ₗ w).range).comap Φ
   have h_rank_AB : Module.rank ℤ_[p] A = Module.rank ℤ_[p] B :=
