@@ -374,6 +374,13 @@ variable {d₀ : ℕ} [HasQuadSubfield d₀ E] {V : Type} [CommRing V]
     e'.torsionPoint (torsionClass ((invHeckeIsogeny w C)⁻¹.val *ᵥ v)))
 include hψ
 
+/-- If `ψ` acts on torsion sections by `(invHeckeIsogeny w C)⁻¹`, then `ψ` kills the torsion
+section of `v` exactly when `(invHeckeIsogeny w C)⁻¹` maps `v` to a zero torsion class. -/
+private lemma torsionPoint_comp_eq_zero_iff (v : D.Index → 𝔸f E) :
+    e.torsionPoint (torsionClass v) ≫ ψ = 0 ↔
+      torsionClass ((invHeckeIsogeny w C)⁻¹.val *ᵥ v) = 0 := by
+  rw [hψ, map_eq_zero_iff _ e'.injective]
+
 /-- If `ψ` acts on torsion sections by `(invHeckeIsogeny w C)⁻¹` and `w` is safe for the level,
 then `ψ` respects the level points. -/
 lemma torsionPoint_comp_eq_of_mem_levelTorsion (h_safe : IsSafe D.level w.val)
@@ -388,9 +395,7 @@ lemma nsmul_eq_zero_of_torsionPoint_comp_eq_zero {s : AdelicTorsion E D.Index}
     (hs : e.torsionPoint s ≫ ψ = 0) :
     w.val.q ^ finrank (ResField w.val) C • s = 0 := by
   induction s using torsionClass_induction with | _ v => ?_
-  have h_inv_zero : torsionClass ((invHeckeIsogeny w C)⁻¹.val *ᵥ v) = 0 := by
-    rwa [hψ, map_eq_zero_iff _ e'.injective] at hs
-  exact q_pow_smul_torsionClass_eq_zero h_inv_zero
+  exact q_pow_smul_torsionClass_eq_zero ((torsionPoint_comp_eq_zero_iff hψ v).1 hs)
 
 /-- Let `ψ` act on torsion sections by `(invHeckeIsogeny w C)⁻¹`, with `w` safe for the level and
 `D.β - b ∈ w` coprime to its conjugate. A torsion class killed by a power of `D.β - b` whose
@@ -402,10 +407,8 @@ lemma mem_torsionBySet_of_pow_smul_eq_zero_of_torsionPoint_comp_eq_zero
     (hs : e.torsionPoint s ≫ ψ = 0) :
     s ∈ Submodule.torsionBySet (𝓞 E) (AdelicTorsion E D.Index) w.val.asIdeal := by
   induction s using torsionClass_induction with | _ v => ?_
-  have h_inv_zero : torsionClass ((invHeckeIsogeny w C)⁻¹.val *ᵥ v) = 0 := by
-    rwa [hψ, map_eq_zero_iff _ e'.injective] at hs
   exact mem_torsionBySet_of_pow_smul_eq_zero_of_torsionClass_inv_mulVec_eq_zero C v hβ h_safe
-    h_cop hb N hN h_inv_zero
+    h_cop hb N hN ((torsionPoint_comp_eq_zero_iff hψ v).1 hs)
 
 /-- Let `ψ` act on torsion sections by `(invHeckeIsogeny w C)⁻¹`, with `w` safe of norm `q` and
 `D.β - b ∈ w` coprime to its conjugate. Then `ψ` respects the level points, `q ^ dim C` kills the
@@ -444,7 +447,7 @@ lemma torsionPoint_comp_eq_zero_iff_mem (h_safe : IsSafe D.level w.val)
   let M : Matrix D.Index D.Index (Ô E) := fun i j ↦ ⟨(invHeckeIsogeny w C)⁻¹.val i j, h_inv_int i j⟩
   have hM_val : M.map (fun a ↦ a.val) = (invHeckeIsogeny w C)⁻¹.val := rfl
   have hM_at : M.map (fun a ↦ a.val w.val) = (invHeckeIsogeny w C)⁻¹.val.map (evalAt w.val) := rfl
-  rw [hσ_rep, hψ, map_eq_zero_iff _ e'.injective, ← hM_val, hσ_ker, hM_at,
+  rw [hσ_rep, torsionPoint_comp_eq_zero_iff hψ, ← hM_val, hσ_ker, hM_at,
     invHeckeIsogeny_inv_at_eq_basicCosetRep h_safe, h_residueKer]
 
 end HeckeIsogenyTorsion
