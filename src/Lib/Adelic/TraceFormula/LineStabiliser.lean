@@ -221,13 +221,21 @@ lemma coe_mem_hyperplaneStabilizer :
 `localIntGL n w = GL_n(𝒪)` whose column `i` has valuation `v` less than `1` off the diagonal. -/
 lemma mem_lineStabilizer :
     g ∈ lineStabilizer w i ↔ g ∈ localIntGL n w ∧ ∀ j ≠ i, v (g j i) < 1 := by
-  simp [lineStabilizer, mem_map_comap_reduceGL, mem_parabolic_ne, reduceGL_apply_eq_zero_iff]
+  have h_iff (hg : g ∈ localIntGL n w) : g ∈ lineStabilizer w i ↔ ∀ j ≠ i, v (g j i) < 1 := by
+    simp [coe_mem_lineStabilizer (k := ⟨g, hg⟩), mem_parabolic_ne, reduceGL_apply_eq_zero_iff]
+  refine ⟨fun hg ↦ ?_, fun ⟨hg, h_lt⟩ ↦ (h_iff hg).2 h_lt⟩
+  obtain ⟨hg', -⟩ := mem_map_comap_reduceGL.1 hg
+  exact ⟨hg', (h_iff hg').1 hg⟩
 
 /-- The stabiliser of the hyperplane of the `e_j`, `j ≠ i`, modulo `w` consists of the elements of
 `localIntGL n w = GL_n(𝒪)` whose row `i` has valuation `v` less than `1` off the diagonal. -/
 lemma mem_hyperplaneStabilizer :
     g ∈ hyperplaneStabilizer w i ↔ g ∈ localIntGL n w ∧ ∀ j ≠ i, v (g i j) < 1 := by
-  simp [hyperplaneStabilizer, mem_map_comap_reduceGL, mem_parabolic_eq, reduceGL_apply_eq_zero_iff]
+  have h_iff (hg : g ∈ localIntGL n w) : g ∈ hyperplaneStabilizer w i ↔ ∀ j ≠ i, v (g i j) < 1 := by
+    simp [coe_mem_hyperplaneStabilizer (k := ⟨g, hg⟩), mem_parabolic_eq, reduceGL_apply_eq_zero_iff]
+  refine ⟨fun hg ↦ ?_, fun ⟨hg, h_lt⟩ ↦ (h_iff hg).2 h_lt⟩
+  obtain ⟨hg', -⟩ := mem_map_comap_reduceGL.1 hg
+  exact ⟨hg', (h_iff hg').1 hg⟩
 
 /-- The cosets `k J_line` and `l J_line` agree exactly when `l e_i` lies on the line of `k e_i`
 modulo `w`. -/
