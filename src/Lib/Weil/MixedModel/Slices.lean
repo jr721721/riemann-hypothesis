@@ -523,6 +523,18 @@ lemma IntegralFrame.blocks_mul_K (A : IntegralFrame F m n b) (k l : Matrix a b F
     A.blockRelations.dualL_mul_K,
     A.blockRelations.dualI_mul_K]
 
+/-- The matrix with blocks of coordinates `k`, `w`, `l` in the frame `A` has second block `w`. -/
+lemma IntegralFrame.blocks_mul_I (A : IntegralFrame F m n b) (k l : Matrix a b F)
+    (w : Matrix a n F) : (k * A.dualK + l * A.dualL + w * A.dualI) * A.I = w := by
+  simp [Matrix.add_mul, Matrix.mul_assoc, A.blockRelations.dualK_mul_I,
+    A.blockRelations.dualL_mul_I, A.blockRelations.dualI_mul_I]
+
+/-- The matrix with blocks of coordinates `k`, `w`, `l` in the frame `A` has third block `l`. -/
+lemma IntegralFrame.blocks_mul_L (A : IntegralFrame F m n b) (k l : Matrix a b F)
+    (w : Matrix a n F) : (k * A.dualK + l * A.dualL + w * A.dualI) * A.L = l := by
+  simp [Matrix.add_mul, Matrix.mul_assoc, A.blockRelations.dualK_mul_L,
+    A.blockRelations.dualL_mul_L, A.blockRelations.dualI_mul_L]
+
 open scoped Classical
 
 /-- At the matrix with blocks of coordinates `k`, `w`, `l` in the frame `A`, the function
@@ -531,16 +543,9 @@ lemma IntegralFrame.stdDatum_blocks (A : IntegralFrame F m n b) (G : Matrix a (b
     (k l : Matrix a b F) (w : Matrix a n F) :
     A.stdDatum G (k * A.dualK + l * A.dualL + w * A.dualI) =
       if IsIntMatrix O k ∧ IsIntMatrix O w ∧ IsIntMatrix O l then G (fromCols k w) else 0 := by
-  have h_blocks : A.BlockRelations := A.blockRelations
-  have hI : (k * A.dualK + l * A.dualL + w * A.dualI) * A.I = w := by
-    simp [Matrix.add_mul, Matrix.mul_assoc, h_blocks.dualK_mul_I, h_blocks.dualL_mul_I,
-      h_blocks.dualI_mul_I]
-  have hL : (k * A.dualK + l * A.dualL + w * A.dualI) * A.L = l := by
-    simp [Matrix.add_mul, Matrix.mul_assoc, h_blocks.dualK_mul_L, h_blocks.dualL_mul_L,
-      h_blocks.dualI_mul_L]
   simp only [stdDatum, A.isIntMatrix_iff_blocks (k * A.dualK + l * A.dualL + w * A.dualI),
     mul_fromCols,
-    A.blocks_mul_K k l w, hI, hL]
+    A.blocks_mul_K k l w, A.blocks_mul_I k l w, A.blocks_mul_L k l w]
 
 /-- Orthogonality of characters: the integral of `t ↦ h.ψ (c * t)` over `O` is `1` if `c` lies in
 `O` and `0` otherwise, since `h.ψ` has conductor `O` and `O` has volume one. -/
