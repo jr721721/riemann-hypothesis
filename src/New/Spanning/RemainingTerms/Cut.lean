@@ -360,8 +360,9 @@ lemma submoduleIndex_termLattice (V : Submodule E (𝔰.κ → E)) :
           *
           S.latticeMiddle (𝔸f E))
         (S.ideleM • S.isotropicProducts (S.translateByClassReps c c' γ)) := by
-  rw [termLattice, submoduleIndex_inf_comap _ (S.classSublattice_le c V), classSublattice,
-    sublatticeIndex, saturatedLattice, ← colLattice_mul, Matrix.mul_assoc _ (S.classCoordX₀ c)]
+  rw [termLattice, classSublattice, classLatticeX₀,
+    submoduleIndex_inf_comap _ (saturatedLattice_le _ V), sublatticeIndex, saturatedLattice,
+    ← colLattice_mul, Matrix.mul_assoc _ (S.classCoordX₀ c)]
 
 omit [HasEnoughRootsOfUnity E 5040] in
 /-- Let the columns of `m` be pairs of vectors of `X₀ ⊕ E z` on which both `z`-forms, the products
@@ -513,9 +514,11 @@ lemma HasLevelLifts.discriminant_sq_le {c : S.Classes} {γ : S.G E} {r : ℕ}
     exact latticeDisc_mul_submoduleIndex_termLattice_sq_le h_rank.symm h_det h_columns
   obtain ⟨h_lattice, h_disc_eq⟩ : IsLatticeOfRank (finrank E V) L ∧
       discriminant (finrank E V) L = discriminant (finrank E V) Λ * submoduleIndex L Λ :=
-    (S.isLatticeOfRank_classSublattice c V).of_le_and_discriminant_eq_mul_index inf_le_left
+    (isLatticeOfRank_saturatedLattice _ V).of_le_and_discriminant_eq_mul_index inf_le_left
       (Nat.one_le_iff_ne_zero.1 h_finite)
-  rw [h_disc_eq, discriminant_classSublattice]
+  have h_disc_Λ : discriminant (finrank E V) Λ = S.latticeDisc c V :=
+    discriminant_saturatedLattice _ V
+  rw [h_disc_eq, h_disc_Λ]
   exact ⟨h_rank, h_lattice, h_le⟩
 
 variable (S) in

@@ -750,7 +750,7 @@ lemma submoduleIndex_pairLattice_dvd_torsionIndex (h_over : γ ∈ S.termsOver c
     submoduleIndex (S.pairLattice c c' γ γ') (S.commonPart c c' γ γ') ∣
       S.torsionIndex (S.translateByClassReps c c' γ') := by
   have h_le : S.commonPart c c' γ γ' ≤ S.classLatticeX₀ c :=
-    inf_le_left.trans (S.classSublattice_le c _)
+    inf_le_left.trans (saturatedLattice_le _ _)
   rw [pairLattice_eq_commonPart_inf, submoduleIndex_inf_of_le le_rfl, termLattice,
     submoduleIndex_inf_comap _ h_le]
   refine submoduleIndex_dvd_of_le _ (colLattice_le ?_) (map_commonPart_le h_over h_over')
@@ -828,7 +828,7 @@ private lemma pairDiscriminant_le_discriminant_mul_torsionIndex :
 and `γ'`, is at least `1`, as this lattice lies in an integral one. -/
 lemma one_le_pairDiscriminant : 1 ≤ S.pairDiscriminant c c' γ γ' := by
   have h_le : S.pairLattice c c' γ γ' ≤ S.classLatticeX₀ c :=
-    inf_le_left.trans (S.classSublattice_le c _)
+    inf_le_left.trans (saturatedLattice_le _ _)
   obtain ⟨V, T, -, hT_int, -, h_disc⟩ :=
     (isLatticeOfRank_pairLattice h_agrees h_over h_over' h_cell
       h_cell').exists_eq_colLattice_sublatticeBasis_mul (S.gram_classCoordX₀ c) h_le

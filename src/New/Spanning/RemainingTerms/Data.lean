@@ -54,21 +54,6 @@ discriminant is `S.latticeDisc c V`. -/
 def classSublattice (V : Submodule E (𝔰.κ → E)) : Submodule (Ô E) (𝔰.κ → 𝔸f E) :=
   saturatedLattice (S.gram_classCoordX₀ c) V
 
-omit [HasEnoughRootsOfUnity E 5040] in
-lemma classSublattice_le (V : Submodule E (𝔰.κ → E)) :
-    S.classSublattice c V ≤ S.classLatticeX₀ c :=
-  saturatedLattice_le _ V
-
-omit [HasEnoughRootsOfUnity E 5040] in
-lemma isLatticeOfRank_classSublattice (V : Submodule E (𝔰.κ → E)) :
-    IsLatticeOfRank (finrank E V) (S.classSublattice c V) :=
-  isLatticeOfRank_saturatedLattice _ V
-
-omit [HasEnoughRootsOfUnity E 5040] in
-lemma discriminant_classSublattice (V : Submodule E (𝔰.κ → E)) :
-    discriminant (finrank E V) (S.classSublattice c V) = S.latticeDisc c V :=
-  discriminant_saturatedLattice _ V
-
 /-- The lattice `L_γ` of a term: the vectors `v` of `Λ ∩ X₀` such that some vector of
 `v + M (Λ ∩ A)` is orthogonal to the frame of `γ`, taken in the lattice coordinates of `c` and `c'`
 (the frame of `S.translateByClassReps c c' γ`). The condition says that the products of `v` with
