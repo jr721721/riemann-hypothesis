@@ -744,8 +744,7 @@ private lemma eq_zero_of_forall_snd_logarithm_eq_zero [IsAlgClosed k] [Fact (rin
   have h_snd : snd (ω (c • Y v)) l = 0 := by
     simpa [smul_comm c, (hω v_tiny).map_smul, hρ, (sub_mem_ker_iff _).mp ht] using
       congr(snd $(ω_lift ⟨t • v, htv⟩ (t • Y v) h_lift) l).symm.trans (hl C _)
-  -- the first component of `ω (c • Y v)` vanishes as `c • Y v` is infinitesimal, the second at `l`
-  -- by `h_snd`
+  -- the first component of `ω (c • Y v)` vanishes by `v_tiny`, the second at `l` by `h_snd`
   have h_log : ω (d ≫ (c • Y v)) = 0 := by
     simpa [↓(hω v_tiny).naturality d rfl, h_snd, θ, ↓ lift_def] using (hω v_tiny).infinitesimal
   simpa [y', ← smul_smul] using
