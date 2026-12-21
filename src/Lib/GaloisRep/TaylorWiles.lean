@@ -171,6 +171,16 @@ def IsOffLevel (w : FinPlace E) : Prop :=
   -- (b) the forms of level `L` in each system have its eigenvalues at `w`
   ∀ x ∈ D.Eigensystem L, x.val ⊓ D.formsOfLevel L ≤ eigenformsAt V κ w (x.heckeEigenvalues w)
 
+/-- The auxiliary places `w j` are new to the base level: each is off it in the sense of
+`New.Patching.BaseLevel.IsOffLevel`. Then `∏ GL_N(k_{w j})` acts on the forms of level `Q.place`
+(`New.Patching.BaseLevel.residueRep`) by translations at the `w j`, which `D.repOff` does not cut
+off, and this action commutes with the Hecke algebra. As no `w j` lies above `ℓ`, translations at
+`w j` keep the integral forms. On the forms of base level in a system, the Hecke operators at `w j`
+act by its eigenvalues. -/
+def _root_.New.Patching.TaylorWilesPlaces.IsOffBaseLevel [Algebra E Ω] {ν : ℕ}
+    (Q : TaylorWilesPlaces E J (ℓ ^ ν)) (D : BaseLevel V κ m) : Prop :=
+  ∀ j : J, D.IsOffLevel (ℓ := ℓ) ![] (Q.place j)
+
 /-- An element `k` with component `1` at the places of `D.places` acts through `D.repOff`, the
 action through the components off `D.places` and its conjugates, as the plain translation by `k`. -/
 lemma repOff_eq_of_mem_trivialOn (k : Gf E n) (hk : k ∈ trivialOn n D.places) :
@@ -665,13 +675,6 @@ not above `ℓ`, and the forms of base level in each system have its eigenvalues
 (`New.Patching.BaseLevel.IsOffLevel`). The second form is
 `New.Patching.TaylorWilesPlaces.IsOffBaseLevel`.
 -/
-
-omit [Fintype J] in
-/-- Every auxiliary place `Q.place j` is off the base level of `D`
-(`New.Patching.BaseLevel.IsOffLevel`), as needed where all of `∏ GL_N(k_{w j})` acts on forms. -/
-def _root_.New.Patching.TaylorWilesPlaces.IsOffBaseLevel (Q : TaylorWilesPlaces E J (ℓ ^ ν))
-    (D : BaseLevel V κ c) : Prop :=
-  ∀ j : J, D.IsOffLevel (ℓ := ℓ) ![] (Q.place j)
 
 /-- Let the place `w j` be off the base level. For an integral matrix `k` at `w j`, its reduction
 placed at the index `j` acts on a form `y` of principal level as `k` does in the representation
